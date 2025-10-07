@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Адрій — портфоліо</title>
+  <style>
+    :root{
+      --bg:#050507;
+      --panel:#0b0b10;
+      --neon:#00ffea;
+      --accent:#7b61ff;
+      --muted:rgba(200,200,220,0.15);
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --shadow: 0 6px 30px rgba(0,0,0,0.7);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 10% 10%, rgba(123,97,255,0.04), transparent),var(--bg);color:#dfeeff}
+
+    /* Centering */
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+
+    /* Card */
+    .card{width:100%;max-width:820px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:40px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);backdrop-filter: blur(6px)}
+
+    /* Neon header */
+    .name{font-size:48px;line-height:1;margin:0 0 12px;font-weight:700;color:var(--neon);text-shadow:0 0 8px rgba(0,255,234,0.12), 0 0 24px rgba(0,255,234,0.06), 0 6px 20px rgba(0,0,0,0.6)}
+    .sub{font-size:18px;margin:0 0 24px;color:#bcdcff;opacity:0.95}
+
+    /* Description */
+    .desc{font-size:16px;line-height:1.5;color:#cfe9f3;margin-bottom:22px;opacity:0.9}
+
+    /* Buttons */
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:12px 18px;border-radius:12px;color:var(--neon);font-weight:600;cursor:pointer;backdrop-filter: blur(4px);transition:transform .12s ease, box-shadow .12s}
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{color:#cbd4ff;border-color: rgba(123,97,255,0.12);background:linear-gradient(90deg, rgba(123,97,255,0.03), rgba(123,97,255,0.01))}
+
+    /* Neon underline element */
+    .accent-line{height:3px;width:140px;border-radius:999px;margin:18px 0;background:linear-gradient(90deg,var(--neon),var(--accent));box-shadow:0 0 28px rgba(0,255,234,0.08)}
+
+    /* Footer small */
+    .foot{margin-top:18px;font-size:13px;color:#9fb6d0;opacity:0.9}
+
+    /* Modal */
+    .modal-back{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(3,3,4,0.6), rgba(3,3,4,0.75));backdrop-filter: blur(6px);z-index:90}
+    .modal{width:100%;max-width:420px;background:var(--panel);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    .modal h3{margin:0 0 8px;color:var(--neon)}
+    .modal p{margin:0 0 12px;color:#cfe9f3}
+    .modal .row{justify-content:flex-end}
+
+    /* Responsive */
+    @media (max-width:520px){.name{font-size:34px}.card{padding:22px}.desc{font-size:15px}}
+
+    /* Small decorative grid */
+    .grid-deco{position:absolute;inset:auto 60px 60px auto;width:220px;height:220px;opacity:0.03;filter:blur(8px);transform:rotate(18deg);background:conic-gradient(from 120deg, rgba(123,97,255,0.6), rgba(0,255,234,0.6));border-radius:40px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div style="position:relative">
+        <div class="grid-deco" aria-hidden="true"></div>
+        <h1 class="name">Адрій</h1>
+        <p class="sub">Початківець frontend — спокійно й впевнено</p>
+      </div>
+
+      <div class="desc">
+        <p>Привіт! Я Адрій.<br>Починаю свій шлях у веброзробці. Люблю прості й продумані рішення, що виглядають сучасно. Готовий до нових проєктів і викликів.</p>
+      </div>
+
+      <div class="accent-line" aria-hidden="true"></div>
+
+      <div class="row">
+        <button class="btn" id="contactBtn">Зв'язатися</button>
+        <button class="btn secondary" id="codeBtn">Переглянути код</button>
+      </div>
+
+      <div class="foot">Перші кроки в фронтенд — HTML, CSS, JavaScript. Готовий працювати та вчитись.</div>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div class="modal-back" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <h3 id="mTitle">Контакти</h3>
+      <p>Telegram: <strong id="tg">@твій_нік</strong><br>Email: <strong id="mail">твій@email.com</strong></p>
+      <div class="row">
+        <button class="btn secondary" id="copyBtn">Копіювати</button>
+        <button class="btn" id="closeBtn">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Простий JS: відкриття модалки та копіювання контактів
+    const contactBtn = document.getElementById('contactBtn');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    contactBtn.addEventListener('click', ()=>{ modal.style.display = 'flex'; });
+    closeBtn.addEventListener('click', ()=>{ modal.style.display = 'none'; });
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.style.display='none'; });
+
+    copyBtn.addEventListener('click', async ()=>{
+      const tg = document.getElementById('tg').innerText;
+      const mail = document.getElementById('mail').innerText;
+      const text = `Telegram: ${tg}\nEmail: ${mail}`;
+      try{ await navigator.clipboard.writeText(text); copyBtn.innerText='Скопійовано'; setTimeout(()=>copyBtn.innerText='Копіювати',1400); }
+      catch(e){ alert('Не вдалось скопіювати — скопіюй вручну:\n'+text); }
+    });
+
+    // Кнопка 'Переглянути код' просто показує інструкцію для рекрутера/тобі
+    document.getElementById('codeBtn').addEventListener('click', ()=>{
+      alert('Цей файл — повністю статичний HTML/CSS/JS. Щоб переглянути код, відкрий файл у редакторі або правою кнопкою — "Переглянути код" у браузері.');
+    });
+  </script>
+</body>
+</html>
